@@ -3,18 +3,13 @@
  * a feature/meander-wind produkciós útvonalára.
  *
  * A statikus meander.json futása a 90 perces frissesség-ellenőrzés miatt
- * hamar elavulna, és a MEANDER opció szürke maradna. Ez a szkript minden
- * betöltéskor a futás időbélyegeit a jelenlegi időhöz igazítja, hogy a
- * funkció kipróbálható legyen. Az u/v/lökés mezők a valódi HungaroMet-
- * futás értékei; csak az időbélyegek mozdulnak el.
+ * hamar elavulna, és a MEANDER opció szürke maradna. Ez a szkript a
+ * meander.json letöltésekor a futás időbélyegeit a jelenlegi időhöz
+ * igazítja, hogy a funkció kipróbálható legyen. Az u/v/lökés mezők a
+ * valódi HungaroMet-futás értékei; csak az időbélyegek mozdulnak el.
  */
 (function (global) {
   'use strict';
-  var WF = global.BalatonWindField;
-  if (!WF || typeof WF.createMeanderProvider !== 'function') {
-    if (global.console && console.warn) console.warn('meander-preview: BalatonWindField hiányzik');
-    return;
-  }
   // A „most” 10 perccel a futás kezdete után legyen, így ~80 percig használható frissítés nélkül.
   var ANCHOR_MS = 10 * 60 * 1000;
 
@@ -48,11 +43,29 @@
     return out;
   }
 
-  var orig = WF.createMeanderProvider;
-  WF.createMeanderProvider = function (opts) {
-    var p = orig.call(this, opts);
-    var origSet = p.setData;
-    p.setData = function (doc) { return origSet.call(p, rebase(doc)); };
-    return p;
-  };
+  function isMeanderUrl(u) {
+    if (!u) return false;
+    var s = String(u);
+    return /meander\.json(\?|$)/.test(s);
+  }
+
+  var origFetch = global.fetch;
+  if (typeof origFetch === 'function') {
+    global.fetch = function (url, init) {
+      var reqUrl = (url && typeof url === 'object' && url.url) ? url.url : url;
+      var p = origFetch.apply(this, arguments);
+      if (!isMeanderUrl(reqUrl)) return p;
+      return p.then(function (res) {
+        if (!res || !res.ok) return res;
+        return res.json().then(function (doc) {
+          var body = JSON.stringify(rebase(doc));
+          return new Response(body, {
+            status: res.status,
+            statusText: res.statusText,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        });
+      });
+    };
+  }
 })(typeof window !== 'undefined' ? window : this);
