@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <base href="/br-preview/">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -10,23 +11,13 @@
   <title>Balaton Polar Isochrone · 21s</title>
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://balatonrouting.hu/">
-  <link rel="stylesheet" href="vendor/leaflet/1.9.4/leaflet.css" />
-  <script src="vendor/leaflet/1.9.4/leaflet.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
     .header { background: #1e293b; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
     .header h1 { font-size: 1.05rem; font-weight: 600; }
-    .header-nb { display: block; margin-top: 3px; font-size: 0.62rem; font-weight: 400; color: #64748b; text-decoration: none; letter-spacing: 0.01em; line-height: 1.2; }
-    .header-nb:hover { color: #94a3b8; text-decoration: underline; }
-    .polar-hint { margin: 8px 0 0; font-size: 0.82rem; line-height: 1.4; color: #94a3b8; }
-    .polar-hint a { color: #fbbf24; font-weight: 600; text-decoration: none; }
-    .polar-hint a:hover { text-decoration: underline; }
-    .site-footer { max-width: 980px; margin: 0 auto; padding: 8px 16px 28px; font-size: 0.8rem; line-height: 1.5; color: #94a3b8; }
-    .site-footer p { margin: 0 0 8px; }
-    .site-footer a { color: #fbbf24; font-weight: 600; text-decoration: none; }
-    .site-footer a:hover { text-decoration: underline; }
-    .site-footer .impresszum { color: #64748b; font-size: 0.75rem; }
     .container { padding: 12px; max-width: 980px; margin: 0 auto; padding-bottom: 60px; }
     .card { background: #1e293b; border-radius: 12px; padding: 14px; margin-bottom: 12px; }
     label { display: block; font-size: 0.78rem; color: #94a3b8; margin-bottom: 4px; }
@@ -66,8 +57,8 @@
 <body>
   <div class="header">
     <div>
+      <a href="/" style="color:#94a3b8;font-size:0.75rem;text-decoration:none;">← nbsailing.hu</a>
       <h1>Balaton Polar Isochrone · 21s</h1>
-      <a class="header-nb" href="https://nbsailing.hu" target="_blank" rel="noopener">NB Sailing projekt</a>
     </div>
     <span id="clock" style="font-size:0.8rem;color:#94a3b8;"></span>
   </div>
@@ -75,10 +66,9 @@
     <div class="card">
       <label>Hajó</label>
       <select id="boat">
-        <option value="elan310">Elan 310</option>
-        <option value="aiolos">Aiolos – Elan 295 (HUN 295, ORC)</option>
+        <option value="elan310">Nautic 311 / Elan 310</option>
+        <option value="aiolos">Aiolos HUN295 (ORC)</option>
       </select>
-      <p class="polar-hint"><a href="howto.html#sajat-polar" data-open-feedback="polar">Nincs meg a hajód? Saját polárt is beküldhetsz</a></p>
     </div>
     <div class="card">
       <label>Széladatok (HungaroMet, odp.met.hu)</label>
@@ -218,10 +208,7 @@
         16: [6.65,6.85,7.15,7.32,7.70,8.00,7.88,7.41],
         20: [6.67,6.86,7.26,7.71,8.03,8.43,8.89,8.28]
       },
-      beatVMG: [3.04,3.69,4.19,4.54,4.66,4.69,4.70],
-      // 2026 ORC Club 006/26 (04890004NPW); unused by the router for now
-      runAngles: [145.8,150.5,152.0,160.0,168.5,175.4,175.7],
-      runVMG: [3.44,4.38,5.21,5.95,6.48,6.87,7.56]
+      beatVMG: [3.04,3.69,4.19,4.54,4.66,4.69,4.70]
     };
     const polars = { elan310: polarElan310, aiolos: polarAiolos };
     const presets = {
@@ -396,7 +383,7 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
         attribution: '&copy; <a href="https://www.openseamap.org" target="_blank" rel="noopener">OpenSeaMap</a> contributors', maxZoom: 18
       }).addTo(map);
       map.attributionControl.addAttribution('Adatbázis: <a href="https://odp.met.hu/" target="_blank" rel="noopener">Meteorológiai Adattár, HungaroMet Nonprofit Zrt.</a>, saját feldolgozás');
-      map.attributionControl.addAttribution('Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), módosítva: interpoláció és útvonalszámítás');
+      map.attributionControl.addAttribution('Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)');
       lakePolyLayer = L.polygon(balatonPolygon, {
         color: '#38bdf8', weight: 1.5, fillColor: '#0ea5e9', fillOpacity: 0.08
       }).addTo(map);
@@ -1660,11 +1647,5 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
     initMap();
     document.getElementById('departAt').value = localDateTimeValue(new Date());
   </script>
-  <footer class="site-footer">
-    <p class="footer-links">
-      <a href="howto.html">📖 Hogyan működik?</a>
-    </p>
-    <p class="impresszum">Készítette: Nagy Benedek · <a href="mailto:info@nbsailing.hu">info@nbsailing.hu</a> · <a href="https://nbsailing.hu" target="_blank" rel="noopener">nbsailing.hu</a></p>
-  </footer>
 </body>
 </html>
