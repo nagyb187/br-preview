@@ -61,6 +61,16 @@
       .wind-table { font-size: 0.74rem; }
       .wind-table th, .wind-table td { padding: 5px 4px; }
       .wind-table th { white-space: nowrap; }
+      .route-summary-table, .route-summary-table tbody { display: block; width: 100%; }
+      .route-summary-table thead { display: none; }
+      .route-summary-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 10px; margin-bottom: 8px; border-radius: 8px; background: rgba(15, 23, 42, 0.28); border: 1px solid rgba(255, 255, 255, 0.14); }
+      .route-summary-table td { display: block; padding: 0; border: 0; min-width: 0; overflow-wrap: break-word; white-space: normal; }
+      .route-summary-table td::before { content: attr(data-label); display: block; font-size: 0.68rem; opacity: 0.72; font-weight: 500; }
+      .route-summary-table td:first-child { grid-column: 1 / -1; font-weight: 600; font-size: 0.9rem; padding-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+      .route-summary-table td:first-child::before { content: none; }
+      .route-summary-table td.wide { grid-column: 1 / -1; }
+      .course-legs .wind-table.course-leg-table { font-size: 0.72rem; }
+      .course-leg-table th, .course-leg-table td { padding: 5px 3px; }
     }
     .chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: #e2e8f0; font-size: 0.9rem; cursor: pointer; }
     .chk input { width: auto; accent-color: #3b82f6; }
@@ -2486,17 +2496,17 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
         Indulás: ${startLabel}<br>
         <div class="legend-row">${rows.map(r => `<span class="legend-item"><span class="swatch" style="background:${r.color}"></span>${r.label}${r.run ? ' (' + r.run + ')' : ''}</span>`).join('')}</div>
         <div class="legend-row">${srcLeg}</div>
-        <div class="table-wrap"><table class="wind-table">
+        <div class="table-wrap"><table class="wind-table route-summary-table">
           <thead><tr><th>Modell</th><th>Szél induláskor</th><th>Szélforrás</th><th>Előrejelzés</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead>
           <tbody>
             ${rows.map(r => `<tr${r.clamped ? ' style="background:#422006"' : ''}>
               <td><span class="swatch" style="background:${r.color}"></span>${r.label}${r.run ? ' (' + r.run + ')' : ''}${r === best && r.ok ? ' <b>leggyorsabb</b>' : ''}</td>
-              <td>${r.wind ? (r.wind.spd.toFixed(0) + ' kt ' + dirTxt(r.wind.dir) + ' (' + Math.round(r.wind.dir) + '°)') : '—'}${r.clamped ? ' *' : ''}</td>
-              <td>${formatSourceRuns(r.windSegments, r.t)}${(r.meanderOnly || (r.windSegments || []).some(s => s.src === 'meander')) && mInfo ? '<br><span style="opacity:0.85;font-size:0.92em">' + meanderValidLabel(mInfo) + '</span>' : ''}</td>
-              <td>${r.until ? ('→ ' + fmtShort(r.until)) : 'met.hu most'}</td>
-              <td>${r.eta}</td>
-              <td>${r.nm.toFixed(1)} NM</td>
-              <td>${r.ok ? 'igen' : ('nem ért be' + (r.distLeftNM ? ' (még ' + r.distLeftNM.toFixed(1) + ' NM, ' + (r.horizonH >= 1 ? (Math.round(r.horizonH) + ' ó') : (Math.max(0, Math.round(r.horizonH * 60)) + ' p')) + ' után)' : ''))}</td>
+              <td data-label="Szél induláskor">${r.wind ? (r.wind.spd.toFixed(0) + ' kt ' + dirTxt(r.wind.dir) + ' (' + Math.round(r.wind.dir) + '°)') : '—'}${r.clamped ? ' *' : ''}</td>
+              <td data-label="Szélforrás">${formatSourceRuns(r.windSegments, r.t)}${(r.meanderOnly || (r.windSegments || []).some(s => s.src === 'meander')) && mInfo ? '<br><span style="opacity:0.85;font-size:0.92em">' + meanderValidLabel(mInfo) + '</span>' : ''}</td>
+              <td data-label="Előrejelzés">${r.until ? ('→ ' + fmtShort(r.until)) : 'met.hu most'}</td>
+              <td data-label="ETA">${r.eta}</td>
+              <td data-label="Táv">${r.nm.toFixed(1)} NM</td>
+              <td data-label="Cél"${r.ok ? '' : ' class="wide"'}>${r.ok ? 'igen' : ('nem ért be' + (r.distLeftNM ? ' (még ' + r.distLeftNM.toFixed(1) + ' NM, ' + (r.horizonH >= 1 ? (Math.round(r.horizonH) + ' ó') : (Math.max(0, Math.round(r.horizonH * 60)) + ' p')) + ' után)' : ''))}</td>
             </tr>`).join('')}
           </tbody>
         </table></div>
@@ -3116,12 +3126,12 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
         'Indulás: ' + startLabel + (computed ? '<br>Számítva: ' + computed : '') + '<br>' +
         '<div class="legend-row"><span class="legend-item"><span class="swatch" style="background:' + snap.color + '"></span>' +
         (snap.label || 'Útvonal') + (snap.run ? ' (' + snap.run + ')' : '') + '</span></div>' +
-        '<div class="table-wrap"><table class="wind-table"><thead><tr><th>Modell</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="wind-table route-summary-table"><thead><tr><th>Modell</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead><tbody>' +
         '<tr><td><span class="swatch" style="background:' + snap.color + '"></span>' +
         (snap.label || 'Útvonal') + (snap.run ? ' (' + snap.run + ')' : '') + '</td>' +
-        '<td>' + (snap.eta || '') + '</td>' +
-        '<td>' + (isFinite(snap.nm) ? snap.nm.toFixed(1) + ' NM' : '—') + '</td>' +
-        '<td>' + (snap.ok ? 'igen' : 'nem ért be') + '</td></tr></tbody></table></div>' +
+        '<td data-label="ETA">' + (snap.eta || '') + '</td>' +
+        '<td data-label="Táv">' + (isFinite(snap.nm) ? snap.nm.toFixed(1) + ' NM' : '—') + '</td>' +
+        '<td data-label="Cél">' + (snap.ok ? 'igen' : 'nem ért be') + '</td></tr></tbody></table></div>' +
         '<span style="font-size:0.8rem;opacity:0.85;">Ez a megosztáskor kiszámolt útvonal, nem élő számítás.</span>';
 
       setupScrub([{
