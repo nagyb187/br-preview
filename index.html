@@ -55,6 +55,12 @@
     .wind-table th { background: #1e40af; color: white; padding: 8px 6px; text-align: left; }
     .wind-table td { padding: 7px 6px; border-bottom: 1px solid #334155; }
     .wind-table td.num, .wind-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    .result { max-width: 100%; overflow-wrap: anywhere; }
+    @media (max-width: 640px) {
+      .wind-table { font-size: 0.74rem; }
+      .wind-table th, .wind-table td { padding: 5px 4px; }
+    }
     .chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: #e2e8f0; font-size: 0.9rem; cursor: pointer; }
     .chk input { width: auto; accent-color: #3b82f6; }
     input[type="range"] { padding: 0; height: 22px; accent-color: #3b82f6; }
@@ -2479,7 +2485,7 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
         Indulás: ${startLabel}<br>
         <div class="legend-row">${rows.map(r => `<span class="legend-item"><span class="swatch" style="background:${r.color}"></span>${r.label}${r.run ? ' (' + r.run + ')' : ''}</span>`).join('')}</div>
         <div class="legend-row">${srcLeg}</div>
-        <table class="wind-table">
+        <div class="table-wrap"><table class="wind-table">
           <thead><tr><th>Modell</th><th>Szél induláskor</th><th>Szélforrás</th><th>Előrejelzés</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead>
           <tbody>
             ${rows.map(r => `<tr${r.clamped ? ' style="background:#422006"' : ''}>
@@ -2492,7 +2498,7 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
               <td>${r.ok ? 'igen' : ('nem ért be' + (r.distLeftNM ? ' (még ' + r.distLeftNM.toFixed(1) + ' NM, ' + (r.horizonH >= 1 ? (Math.round(r.horizonH) + ' ó') : (Math.max(0, Math.round(r.horizonH * 60)) + ' p')) + ' után)' : ''))}</td>
             </tr>`).join('')}
           </tbody>
-        </table>
+        </table></div>
         <span style="font-size:0.8rem;opacity:0.85;">
           ${one ? 'Isochrone görbék. ' : ''}
           ${nowcastNote(rows)}
@@ -3109,12 +3115,12 @@ const balatonPolygon = [[46.72568, 17.24369], [46.7256, 17.24619], [46.7282, 17.
         'Indulás: ' + startLabel + (computed ? '<br>Számítva: ' + computed : '') + '<br>' +
         '<div class="legend-row"><span class="legend-item"><span class="swatch" style="background:' + snap.color + '"></span>' +
         (snap.label || 'Útvonal') + (snap.run ? ' (' + snap.run + ')' : '') + '</span></div>' +
-        '<table class="wind-table"><thead><tr><th>Modell</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead><tbody>' +
+        '<div class="table-wrap"><table class="wind-table"><thead><tr><th>Modell</th><th>ETA</th><th>Táv</th><th>Cél</th></tr></thead><tbody>' +
         '<tr><td><span class="swatch" style="background:' + snap.color + '"></span>' +
         (snap.label || 'Útvonal') + (snap.run ? ' (' + snap.run + ')' : '') + '</td>' +
         '<td>' + (snap.eta || '') + '</td>' +
         '<td>' + (isFinite(snap.nm) ? snap.nm.toFixed(1) + ' NM' : '—') + '</td>' +
-        '<td>' + (snap.ok ? 'igen' : 'nem ért be') + '</td></tr></tbody></table>' +
+        '<td>' + (snap.ok ? 'igen' : 'nem ért be') + '</td></tr></tbody></table></div>' +
         '<span style="font-size:0.8rem;opacity:0.85;">Ez a megosztáskor kiszámolt útvonal, nem élő számítás.</span>';
 
       setupScrub([{
