@@ -56,10 +56,11 @@
     .wind-table td { padding: 7px 6px; border-bottom: 1px solid #334155; }
     .wind-table td.num, .wind-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
-    .result { max-width: 100%; overflow-wrap: anywhere; }
+    .result { max-width: 100%; min-width: 0; }
     @media (max-width: 640px) {
       .wind-table { font-size: 0.74rem; }
       .wind-table th, .wind-table td { padding: 5px 4px; }
+      .wind-table th { white-space: nowrap; }
     }
     .chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: #e2e8f0; font-size: 0.9rem; cursor: pointer; }
     .chk input { width: auto; accent-color: #3b82f6; }
